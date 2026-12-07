@@ -33,10 +33,9 @@ exports.getMyComplaints=async(req,res)=>{
 exports.getAllComplaints=async(req,res)=>{
     try{
         const complaints=await Complaint.find()
-        .populate("user", "name email");
+        .populate("user", "name email")
         .sort({createdAt:-1});
         res.json(complaints);
-
     }catch (err){
         res.status(500).json({message:err.message});
     }
@@ -57,4 +56,4 @@ exports.updateStatus=async(req,res)=>{
         res.status(500).json({message:err.message});
     }
     };
-    
+
