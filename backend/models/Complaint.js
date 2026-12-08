@@ -1,19 +1,22 @@
-const mongoose=require("mongoose");
-const complaintSchema=new mongoose.Schema(
-    {
-        title:{type:String, required:true,trim:true},
-        description:{type:String,required:true},
-        category:{type:String,default:"General"},
-        status:{
-            type:String,
-            enum:["OPEN", "INPROGRESS", "RESOLVED","CLOSED"],
-            default:"OPEN",
+const mongoose = require("mongoose");
 
-        },
-        user:{type:mongoose.Schema.TypesObjectID, ref:"User", required:true},
-    
+const complaintSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true, trim: true },
+    description: { type: String, required: true },
+    category: { type: String, default: "General" },
+    status: {
+      type: String,
+      enum: ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"],
+      default: "OPEN",
     },
-    {timestamps:true}
-
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+  },
+  { timestamps: true }
 );
-module.exports=mongoose.model("Complaint", complaintSchema);
+
+module.exports = mongoose.model("Complaint", complaintSchema);
