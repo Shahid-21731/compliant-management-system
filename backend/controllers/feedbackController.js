@@ -1,4 +1,4 @@
-const Complaint=require("../models.Complaint");
+const Complaint=require("../models/Complaint");
 const Feedback=require("../models/Feedback");
 exports.submitFeedback=async(req,res)=>{
     try{
