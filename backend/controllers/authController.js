@@ -21,7 +21,7 @@ const signToken = (user) =>
                 name,
                 email,
                 password:hashed,
-                role:role=== "SUPPORT" ? "SUPPORT" : "USER",
+                role:role === "SUPPORT" ? "SUPPORT" : "USER",
 
             });
             res.status(201).json({
@@ -50,3 +50,4 @@ const signToken = (user) =>
   res.status(500).json({ message: err.message });
 }
     };
+                                                                                                                                  
