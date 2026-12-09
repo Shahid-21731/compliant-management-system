@@ -1,5 +1,5 @@
 const router=require("express").Router();
-const auth = require("../middleware/authmiddleware");
+const auth = require("../middleware/authMiddleware");
 const authorize=require("../middleware/roleMiddleware");
 const{
     createComplaint,
