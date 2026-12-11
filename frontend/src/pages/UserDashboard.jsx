@@ -51,8 +51,13 @@ export default function UserDashboard() {
       setFeedbackFor(null);
       setFeedback({ rating: 5, comment: "" });
     } catch (err) {
-      setMessage(err.response?.data?.message || "Could not submit feedback");
-    }
+  const msg = err.response?.data?.message || "Could not submit feedback";
+  setMessage(msg);
+  if (err.response?.status === 409) {
+    setFeedbackFor(null); 
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" }); 
+}
   };
 
   return (
