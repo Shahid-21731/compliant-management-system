@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import Header from "../components/Header";
 
 export default function UserDashboard() {
   const { user, logout } = useAuth();
@@ -51,21 +52,13 @@ export default function UserDashboard() {
       setFeedbackFor(null);
       setFeedback({ rating: 5, comment: "" });
     } catch (err) {
-  const msg = err.response?.data?.message || "Could not submit feedback";
-  setMessage(msg);
-  if (err.response?.status === 409) {
-    setFeedbackFor(null); 
-  }
-  window.scrollTo({ top: 0, behavior: "smooth" }); 
-}
+      setMessage(err.response?.data?.message || "Could not submit feedback");
+    }
   };
 
   return (
     <div style={{ maxWidth: 800, margin: "30px auto", padding: "0 16px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <h2>User Dashboard: {user.name}</h2>
-        <button onClick={logout}>Logout</button>
-      </div>
+      <Header title={`User Dashboard: ${user.name}`} />
 
       {message && <p style={{ color: "#0a58ca" }}>{message}</p>}
 

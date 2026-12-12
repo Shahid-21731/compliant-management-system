@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
+import PasswordInput from "../components/PasswordInput";
 
 export default function Register() {
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "USER" });
@@ -29,19 +30,25 @@ export default function Register() {
       <h2>Register</h2>
       {error && <p style={{ color: "red" }}>{error}</p>}
       <form onSubmit={handleSubmit}>
-        <input name="name" placeholder="Name" value={form.name}
+        <div className="field">
+          <input name="name" placeholder="Name" value={form.name}
           onChange={handleChange} required /><br /><br />
-        <input name="email" type="email" placeholder="Email" value={form.email}
-          onChange={handleChange} required /><br /><br />
-        <input name="password" type="password" placeholder="Password (min 6)"
-          value={form.password} onChange={handleChange} required /><br /><br />
-        <select name="role" value={form.role} onChange={handleChange}>
-          <option value="USER">User</option>
-          <option value="SUPPORT">Support</option>
-        </select><br /><br />
-        <button type="submit">Register</button>
-      </form>
-      <p>Have an account? <Link to="/login">Login</Link></p>
+
+        </div>
+        <div className="field">
+          <input name="email" type="email" placeholder="Email" value={form.email}
+          onChange={handleChange} required />
+        </div>
+        <div className="field">
+          <select name="role" value={form.role} onChange={handleChange}>
+            <option value="USER">User</option>
+            <option value="SUPPORT">Support</option>
+
+          </select>
+        </div>
+       </form>
+       <p>Have an account? <Link to="/login">Login</Link></p>
     </div>
   );
 }
+
