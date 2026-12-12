@@ -26,33 +26,35 @@ export default function Register() {
   };
 
   return (
-    <div style={{ maxWidth: 360, margin: "60px auto" }}>
+    <div style={{ maxWidth: 360, margin: "60px auto", padding: "0 16px" }}>
       <h2>Register</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p style={{ color: "crimson" }}>{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="field">
           <input name="name" placeholder="Name" value={form.name}
-          onChange={handleChange} required /><br /><br />
-
+            onChange={handleChange} required />
         </div>
+
         <div className="field">
           <input name="email" type="email" placeholder="Email" value={form.email}
-          onChange={handleChange} required />
+            onChange={handleChange} required />
         </div>
+
+        <div className="field">
+          <PasswordInput value={form.password} onChange={handleChange}
+            placeholder="Password (min 6)" />
+        </div>
+
         <div className="field">
           <select name="role" value={form.role} onChange={handleChange}>
             <option value="USER">User</option>
             <option value="SUPPORT">Support</option>
-
           </select>
-           <div className="field">
-                    <PasswordInput value={form.password} onChange={handleChange} />
-                     <button type="submit">Register</button>
         </div>
-                  </div>
-                 
-       </form>
-       <p>Have an account? <Link to="/login">Login</Link></p>
+
+        <button type="submit">Register</button>
+      </form>
+      <p>Have an account? <Link to="/login">Login</Link></p>
     </div>
   );
 }
