@@ -3,7 +3,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import UserDashboard from "./pages/UserDashboard";
+import UserDashboard from "./pages/UserDashBoard";
 import SupportDashboard from "./pages/SupportDashboard";
 
 export default function App() {
