@@ -47,9 +47,10 @@ export default function Register() {
           </select>
            <div className="field">
                     <PasswordInput value={form.password} onChange={handleChange} />
-                  </div>
-                  <button type="submit">Register</button>
+                     <button type="submit">Register</button>
         </div>
+                  </div>
+                 
        </form>
        <p>Have an account? <Link to="/login">Login</Link></p>
     </div>
