@@ -30,3 +30,12 @@ exports.submitFeedback = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+exports.getMyFeedback = async (req, res) => {
+  try {
+    const items = await Feedback.find({ user: req.user.id });
+    res.json(items);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

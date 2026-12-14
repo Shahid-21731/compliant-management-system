@@ -4,24 +4,39 @@ import { useAuth } from "../context/AuthContext";
 import Header from "../components/Header";
 
 export default function UserDashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [complaints, setComplaints] = useState([]);
+  const [feedbackMap, setFeedbackMap] = useState({}); 
   const [form, setForm] = useState({ title: "", description: "", category: "General" });
   const [message, setMessage] = useState("");
-  const [feedbackFor, setFeedbackFor] = useState(null); // id of the complaint being rated
+  const [feedbackFor, setFeedbackFor] = useState(null);
   const [feedback, setFeedback] = useState({ rating: 5, comment: "" });
 
   const loadComplaints = async () => {
     try {
       const { data } = await api.get("/complaints/my");
-      setComplaints(data);
+      setComplaints(Array.isArray(data) ? data : []);
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not load complaints");
     }
   };
 
+  const loadFeedback = async () => {
+    try {
+      const { data } = await api.get("/feedback/my");
+      const map = {};
+      data.forEach((f) => {
+        map[String(f.complaint)] = f;
+      });
+      setFeedbackMap(map);
+    } catch {
+     
+    }
+  };
+
   useEffect(() => {
     loadComplaints();
+    loadFeedback();
   }, []);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -33,7 +48,7 @@ export default function UserDashboard() {
       await api.post("/complaints", form);
       setForm({ title: "", description: "", category: "General" });
       setMessage("Complaint submitted");
-      loadComplaints(); // re-fetch so the list always reflects the database
+      loadComplaints();
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not submit complaint");
     }
@@ -51,9 +66,15 @@ export default function UserDashboard() {
       setMessage("Feedback submitted. Thank you!");
       setFeedbackFor(null);
       setFeedback({ rating: 5, comment: "" });
+      loadFeedback(); 
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not submit feedback");
+      if (err.response?.status === 409) {
+        setFeedbackFor(null);
+        loadFeedback();
+      }
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -64,10 +85,14 @@ export default function UserDashboard() {
 
       <h3>Raise a complaint</h3>
       <form onSubmit={submitComplaint}>
-        <input name="title" placeholder="Title" value={form.title}
-          onChange={handleChange} required /><br /><br />
-        <textarea name="description" placeholder="Describe the problem" rows={3}
-          value={form.description} onChange={handleChange} required /><br /><br />
+        <div className="field">
+          <input name="title" placeholder="Title" value={form.title}
+            onChange={handleChange} required />
+        </div>
+        <div className="field">
+          <textarea name="description" placeholder="Describe the problem" rows={3}
+            value={form.description} onChange={handleChange} required />
+        </div>
         <select name="category" value={form.category} onChange={handleChange}>
           <option>General</option>
           <option>Network</option>
@@ -79,31 +104,50 @@ export default function UserDashboard() {
 
       <h3>My complaints</h3>
       {complaints.length === 0 && <p>No complaints yet.</p>}
-      {complaints.map((c) => (
-        <div key={c._id} style={{ border: "1px solid #ccc", padding: 12, marginBottom: 10 }}>
-          <strong>{c.title}</strong> [{c.category}] &mdash; <b>{c.status}</b>
-          <p>{c.description}</p>
+      {complaints.map((c) => {
+        const given = feedbackMap[c._id];
+        return (
+          <div key={c._id} style={{ border: "1px solid #ccc", padding: 12, marginBottom: 10 }}>
+            <strong>{c.title}</strong> [{c.category}]{" "}
+            <span className={`badge badge-${c.status}`}>{c.status}</span>
+            <p>{c.description}</p>
 
-          {/* Frontend convenience only: the BACKEND enforces the real rule */}
-          {c.status === "CLOSED" && feedbackFor !== c._id && (
-            <button onClick={() => setFeedbackFor(c._id)}>Give feedback</button>
-          )}
+            {/* Not closed yet: tell the user when feedback becomes available */}
+            {c.status !== "CLOSED" && (
+              <p className="hint">Feedback opens once this complaint is CLOSED.</p>
+            )}
 
-          {feedbackFor === c._id && (
-            <form onSubmit={submitFeedback}>
-              Rating:{" "}
-              <select value={feedback.rating}
-                onChange={(e) => setFeedback({ ...feedback, rating: e.target.value })}>
-                {[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}
-              </select><br /><br />
-              <textarea placeholder="Comment (optional)" rows={2} value={feedback.comment}
-                onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} /><br />
-              <button type="submit">Send feedback</button>{" "}
-              <button type="button" onClick={() => setFeedbackFor(null)}>Cancel</button>
-            </form>
-          )}
-        </div>
-      ))}
+            {/* Closed and feedback already given */}
+            {c.status === "CLOSED" && given && (
+              <div className="feedback-done">
+                ✓ Feedback submitted: {given.rating}/5
+                {given.comment ? ` — "${given.comment}"` : ""}
+              </div>
+            )}
+
+            {/* Closed and no feedback yet */}
+            {c.status === "CLOSED" && !given && feedbackFor !== c._id && (
+              <button onClick={() => setFeedbackFor(c._id)}>Give feedback</button>
+            )}
+
+            {feedbackFor === c._id && !given && (
+              <form onSubmit={submitFeedback}>
+                Rating:{" "}
+                <select value={feedback.rating}
+                  onChange={(e) => setFeedback({ ...feedback, rating: e.target.value })}>
+                  {[1, 2, 3, 4, 5].map((n) => <option key={n}>{n}</option>)}
+                </select>
+                <div className="field" style={{ marginTop: 10 }}>
+                  <textarea placeholder="Comment (optional)" rows={2} value={feedback.comment}
+                    onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} />
+                </div>
+                <button type="submit">Send feedback</button>{" "}
+                <button type="button" onClick={() => setFeedbackFor(null)}>Cancel</button>
+              </form>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
