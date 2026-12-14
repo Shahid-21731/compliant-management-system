@@ -198,7 +198,7 @@ td {
 .badge-OPEN { background: #6390ce; }
 .badge-IN_PROGRESS { background: #ce9049; }
 .badge-RESOLVED { background: #4f4294; }
-.badge-CLOSED { background: #4d0814; }
+.badge-CLOSED { background: #F28500; }
 
 .hint {
   color: #5f5f5f;
