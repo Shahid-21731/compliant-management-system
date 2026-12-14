@@ -195,21 +195,21 @@ td {
   font-weight: 600;
   color: #fff;
 }
-.badge-OPEN { background: #64748b; }
-.badge-IN_PROGRESS { background: #d97706; }
-.badge-RESOLVED { background: #2563eb; }
-.badge-CLOSED { background: #15803d; }
+.badge-OPEN { background: #6390ce; }
+.badge-IN_PROGRESS { background: #ce9049; }
+.badge-RESOLVED { background: #4f4294; }
+.badge-CLOSED { background: #4d0814; }
 
 .hint {
-  color: #777;
+  color: #5f5f5f;
   font-size: 15px;
   margin: 4px 0 0;
 }
 
 .feedback-done {
   background: #ecfdf5;
-  border: 1px solid #86efac;
-  color: #166534;
+  border: 1px solid #ff9f9f;
+  color: #ee4b4b;
   padding: 10px 12px;
   border-radius: 8px;
 }
