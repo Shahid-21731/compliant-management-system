@@ -4,6 +4,8 @@ import api from "../api/axios";
 import {useAuth} from "../context/AuthContext";
 import PasswordInput from "../components/PasswordInput";
 import Loader from "../components/Loader";
+import Logo from "../components/Logo";
+
 
 export default function Login(){
     const [form,setForm]=useState({email:"",password:""});
@@ -34,6 +36,7 @@ export default function Login(){
 return (
     <div style={{ maxWidth: 360, margin: "60px auto", padding: "0 16px" }}>
       {loading && <Loader text="Signing you in..." />}
+      <div className="auth-logo"><Logo size={52}/></div>
       <h2>Login</h2>
       {error && <p style={{ color: "crimson" }}>{error}</p>}
       <form onSubmit={handleSubmit}>
@@ -45,7 +48,7 @@ return (
           <PasswordInput value={form.password} onChange={handleChange} />
         </div>
 
-        <button type="submit" disbaled={loading}>
+        <button type="submit" disabled={loading}>
           {loading ? "Signing in...":"Login"}
         </button>
         </form>

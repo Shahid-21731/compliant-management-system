@@ -501,3 +501,132 @@ button:disabled {
     animation-duration: 2.5s;
   }
 }
+
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(5, 217, 232, 0.3);
+}
+
+.page-title {
+  margin: 0 0 14px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo svg {
+  filter: drop-shadow(0 0 6px rgba(5, 217, 232, 0.7));
+}
+
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text, #d6e4f0);
+}
+
+.logo-text span {
+  color: var(--magenta, var(--pink, #ff2a6d));
+}
+
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.menu-dropdown {
+  max-height: 75vh;
+  overflow-y: auto;
+  min-width: 210px;
+}
+
+.menu-label {
+  padding: 8px 14px 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted, #7d8fa8);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 6px 0;
+  background: rgba(255, 42, 109, 0.35);
+}
+
+.menu-dropdown .menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-dropdown .menu-item.filter-item {
+  color: var(--text, #d6e4f0);
+}
+
+.menu-dropdown .menu-item.filter-item:hover {
+  color: #05070d;
+  background: var(--teal, var(--cyan, #05d9e8));
+}
+
+.menu-dropdown .menu-item.active {
+  color: var(--teal, var(--cyan, #05d9e8));
+  background: rgba(5, 217, 232, 0.12);
+  box-shadow: inset 3px 0 0 var(--teal, var(--cyan, #05d9e8));
+}
+
+.menu-dropdown .menu-item.active:hover {
+  color: #05070d;
+}
+
+.count {
+  min-width: 24px;
+  padding: 0 6px;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  border: 1px solid currentColor;
+}
+
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.filter-chip {
+  padding: 3px 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: var(--yellow, #f9f002);
+  border: 1px solid currentColor;
+}
+
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  min-width: 640px;
+}

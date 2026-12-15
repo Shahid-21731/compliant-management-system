@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import Header from "../components/Header";
+import {applyFilters,countByStatus, filterLabel } from "../utils/filters";
+
 
 export default function UserDashboard() {
   const { user } = useAuth();
@@ -13,6 +15,9 @@ export default function UserDashboard() {
   const [feedbackFor, setFeedbackFor] = useState(null);
   const [feedback, setFeedback] = useState({ rating: 5, comment: "" });
   const [loading,setLoading] = useState(true);
+  const [filter,setFilter]=useState("ALL");
+  const [search,setSearch] = useState("");
+
 
   const loadComplaints = async () => {
     try {
@@ -52,6 +57,8 @@ export default function UserDashboard() {
       await api.post("/complaints", form);
       setForm({ title: "", description: "", category: "General" });
       setMessage("Complaint submitted");
+      setFilter("ALL");
+      setSearch("");
       loadComplaints();
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not submit complaint");
@@ -81,9 +88,18 @@ export default function UserDashboard() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const counts=countByStatus(complaints);
+  const visible=applyFilters(complaints,filter,search);
+
+
   return (
     <div style={{ maxWidth: 800, margin: "30px auto", padding: "0 16px" }}>
-      <Header title={`User Dashboard: ${user.name}`} />
+      <Header 
+      title={`User Dashboard: ${user.name}`}
+      filter={filter}
+      onFilter={setFilter}
+      counts={counts}
+       />
       {loading && <Loader text="Loading complaints..."/>}
 
       {message && <p style={{ color: "#0a58ca" }}>{message}</p>}
@@ -107,22 +123,42 @@ export default function UserDashboard() {
         <button type="submit">Submit complaint</button>
       </form>
 
-      <h3>My complaints</h3>
+       <h3>My complaints</h3>
+      <div className="toolbar">
+        <input
+          className="search-input"
+          type="search"
+          placeholder="Search by title, description or category..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <span className="filter-chip">
+          {filterLabel(filter)} · {visible.length}
+        </span>
+        {(filter !== "ALL" || search) && (
+          <button type="button" onClick={() => { setFilter("ALL"); setSearch(""); }}>
+            Clear
+          </button>
+        )}
+      </div>
+
       {!loading && complaints.length === 0 && <p>No complaints yet.</p>}
-      {complaints.map((c) => {
+      {!loading && complaints.length > 0 && visible.length === 0 && (
+        <p>No complaints match your filter or search.</p>
+      )}
+
+      {visible.map((c) => {
         const given = feedbackMap[c._id];
         return (
-          <div key={c._id} style={{ border: "1px solid #ccc", padding: 12, marginBottom: 10 }}>
+          <div key={c._id} className="card">
             <strong>{c.title}</strong> [{c.category}]{" "}
             <span className={`badge badge-${c.status}`}>{c.status}</span>
             <p>{c.description}</p>
 
-            {/* Not closed yet: tell the user when feedback becomes available */}
             {c.status !== "CLOSED" && (
               <p className="hint">Feedback opens once this complaint is CLOSED.</p>
             )}
 
-            {/* Closed and feedback already given */}
             {c.status === "CLOSED" && given && (
               <div className="feedback-done">
                 ✓ Feedback submitted: {given.rating}/5
@@ -130,7 +166,6 @@ export default function UserDashboard() {
               </div>
             )}
 
-            {/* Closed and no feedback yet */}
             {c.status === "CLOSED" && !given && feedbackFor !== c._id && (
               <button onClick={() => setFeedbackFor(c._id)}>Give feedback</button>
             )}

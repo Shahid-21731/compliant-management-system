@@ -9,7 +9,7 @@ export default function Loader({text="Loading..."}) {
     return(
         <div className="loader-overlay" role="status" aria-live="polite">
             <div className="loader-box">
-                <div classNAme="spinner"/>
+                <div className="spinner"/>
                 <p className="loader-text">{text}</p>
                 {slow && (
                     <p className="loader-slow">
