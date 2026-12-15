@@ -1,3 +1,4 @@
+import {useEffect} from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -7,6 +8,12 @@ import UserDashboard from "./pages/UserDashboard";
 import SupportDashboard from "./pages/SupportDashboard";
 
 export default function App() {
+
+  useEffect(()=>{
+    const base=(import.meta.env.VITE_API_URL || "").replace(/\/api\/?$/,"");
+    if (base) fetch(base, {mode:"no-cors"}).catch(() => {});
+
+  }, []);
   return (
     <AuthProvider>
       <BrowserRouter>

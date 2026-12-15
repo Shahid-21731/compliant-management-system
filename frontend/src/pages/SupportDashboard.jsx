@@ -1,3 +1,4 @@
+import Loader from "../components/Loader";
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
@@ -8,6 +9,7 @@ export default function SupportDashboard() {
   const { user, logout } = useAuth();
   const [complaints, setComplaints] = useState([]);
   const [message, setMessage] = useState("");
+  const [loading,setLoading]=useState(true);
 
   const loadComplaints = async () => {
     try {
@@ -15,6 +17,8 @@ export default function SupportDashboard() {
       setComplaints(data);
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not load complaints");
+    } finally{
+      setLoading(false);
     }
   };
 
@@ -35,6 +39,7 @@ export default function SupportDashboard() {
 
   return (
     <div style={{ maxWidth: 900, margin: "30px auto", padding: "0 16px" }}>
+      {loading && <Loader text="Loading complaints..."/>}
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         <h2>Support Dashboard: {user.name}</h2>
         <button onClick={logout}>Logout</button>
@@ -43,7 +48,7 @@ export default function SupportDashboard() {
       {message && <p style={{ color: "#0a58ca" }}>{message}</p>}
 
       <h3>All complaints</h3>
-      {complaints.length === 0 && <p>No complaints yet.</p>}
+      {!loading && complaints.length === 0 && <p>No complaints yet.</p>}
       <table border="1" cellPadding="8" style={{ borderCollapse: "collapse", width: "100%" }}>
         <thead>
           <tr>

@@ -1,3 +1,4 @@
+import Loader from "../components/Loader";
 import { useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
@@ -11,6 +12,7 @@ export default function UserDashboard() {
   const [message, setMessage] = useState("");
   const [feedbackFor, setFeedbackFor] = useState(null);
   const [feedback, setFeedback] = useState({ rating: 5, comment: "" });
+  const [loading,setLoading] = useState(true);
 
   const loadComplaints = async () => {
     try {
@@ -18,6 +20,8 @@ export default function UserDashboard() {
       setComplaints(Array.isArray(data) ? data : []);
     } catch (err) {
       setMessage(err.response?.data?.message || "Could not load complaints");
+    } finally{
+      setLoading(false);
     }
   };
 
@@ -80,6 +84,7 @@ export default function UserDashboard() {
   return (
     <div style={{ maxWidth: 800, margin: "30px auto", padding: "0 16px" }}>
       <Header title={`User Dashboard: ${user.name}`} />
+      {loading && <Loader text="Loading complaints..."/>}
 
       {message && <p style={{ color: "#0a58ca" }}>{message}</p>}
 
@@ -103,7 +108,7 @@ export default function UserDashboard() {
       </form>
 
       <h3>My complaints</h3>
-      {complaints.length === 0 && <p>No complaints yet.</p>}
+      {!loading && complaints.length === 0 && <p>No complaints yet.</p>}
       {complaints.map((c) => {
         const given = feedbackMap[c._id];
         return (

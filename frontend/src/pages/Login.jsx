@@ -3,11 +3,12 @@ import{useNavigate,Link}from "react-router-dom";
 import api from "../api/axios";
 import {useAuth} from "../context/AuthContext";
 import PasswordInput from "../components/PasswordInput";
-
+import Loader from "../components/Loader";
 
 export default function Login(){
     const [form,setForm]=useState({email:"",password:""});
     const [error,setError]=useState("");
+    const [loading,setLoading]=useState(false);
     const {loginUser}=useAuth();
     const navigate=useNavigate();
 
@@ -17,6 +18,7 @@ export default function Login(){
     const handleSubmit=async (e) =>{
         e.preventDefault();
         setError("");
+        setLoading(true);
         try{
             const {data}=await api.post("/auth/login",form);
             loginUser(data);
@@ -25,10 +27,13 @@ export default function Login(){
         } catch(err){
             setError(err.response?.data?.message || "Login Failed");
 
+        } finally{
+          setLoading(false);
         }
     };
 return (
     <div style={{ maxWidth: 360, margin: "60px auto", padding: "0 16px" }}>
+      {loading && <Loader text="Signing you in..." />}
       <h2>Login</h2>
       {error && <p style={{ color: "crimson" }}>{error}</p>}
       <form onSubmit={handleSubmit}>
@@ -39,7 +44,10 @@ return (
         <div className="field">
           <PasswordInput value={form.password} onChange={handleChange} />
         </div>
-        <button type="submit">Login</button>
+
+        <button type="submit" disbaled={loading}>
+          {loading ? "Signing in...":"Login"}
+        </button>
         </form>
         <p>No account? <Link to="/register"> Register </Link></p>
         
