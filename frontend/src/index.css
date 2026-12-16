@@ -630,3 +630,31 @@ button:disabled {
 .table-wrap table {
   min-width: 640px;
 }
+
+button.logo-btn{
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+  clip-path:none;
+  text-transform:none;
+  letter-spacing:normal;
+  cursor:pointer;
+
+}
+
+button.logo-btn:hover{
+  background:transparent;
+  box-shadow:none;
+}
+
+button.logo-btn:hover .logo svg{
+  filter:drop-shadow(0 0 10px rgba(249,240,2,0.9));
+}
+
+button.logo-btn:hover .logo-text{
+  color: var(--yellow, #f9f002);
+}
+button.logo-btn:focus-visible{
+  outline: 2px solid var(--yellow, #f9f002);
+  outline-offset:4px;
+}

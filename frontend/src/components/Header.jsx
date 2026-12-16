@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
-import Logo from "./Logo";
+import LogoButton from "./LogoButton";
 import { FILTERS } from "../utils/filters";
 
 export default function Header({ title, filter, onFilter, counts }) {
@@ -24,7 +24,7 @@ export default function Header({ title, filter, onFilter, counts }) {
   return (
     <>
       <div className="topbar">
-        <Logo />
+        <LogoButton />
         <div className="menu" ref={menuRef}>
           <button
             type="button"
